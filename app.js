@@ -389,7 +389,7 @@ $("#lcd").onclick=e=>{if(!open)return;const t=e.target.closest("[data-k],[data-i
 let lastHm="";
 const tick=()=>{const t=hm();updStbar();checkNewMsg();if(t===lastHm)return;lastHm=t;$("#ot").textContent=t;$("#od").textContent=pdate()+"("+pdow()+")";if(T().k==="idle")render()};
 // ---- 폴더 열기/닫기, 클로즈업 ----
-function swap(v){if(!v){zoom(false);waitOff();const s=T();if(s.k==="call")endCall(s);else if(s.k==="inc")reject(s);if(T().k==="cend")clearTimeout(T().tm)}open=v;SND[v?"open":"close"]();if(!v)home();render();const a=$(v?"#pc":"#po"),b=$(v?"#po":"#pc");a.classList.remove("show");setTimeout(()=>{a.classList.remove("on");b.classList.add("on");$("#zm").hidden=!v;requestAnimationFrame(()=>b.classList.add("show"))},300);$("#tg").textContent=v?"폴더 닫기":"폴더 열기"}
+function swap(v){if(!v){zoom(false);waitOff();const s=T();if(s.k==="call")endCall(s);else if(s.k==="inc")reject(s);if(T().k==="cend")clearTimeout(T().tm)}open=v;SND[v?"open":"close"]();if(!v)home();render();const a=$(v?"#pc":"#po"),b=$(v?"#po":"#pc");a.classList.remove("show");setTimeout(()=>{a.classList.remove("on");b.classList.add("on");document.body.classList.toggle("cl",!v);$("#zm").hidden=!v;requestAnimationFrame(()=>b.classList.add("show"))},300);$("#tg").textContent=v?"폴더 닫기":"폴더 열기"}
 $("#pc").onclick=()=>{if(!open)swap(true)};
 $("#tg").onclick=()=>swap(!open);
 // 클로즈업: 예전 클로즈업(화면 위주 확대)보다 조금 작게. LCD를 화면 가운데에 크게 보여줌
@@ -406,6 +406,7 @@ function zoom(v){if(v===z)return;z=v;document.documentElement.classList.toggle("
  layoutZoom();$("#zm").textContent=v?"클로즈업 해제":"클로즈업"}
 addEventListener("resize",()=>{if(z)layoutZoom()});
 $("#zm").onclick=()=>zoom(!z);
+document.body.classList.add("cl");  // 닫힌 폰은 화면 세로 가운데에
 tick();render();setInterval(tick,1000);
 // 통화 시간은 화면 전체를 다시 그리지 않고 숫자만 바꿈 (대사 전환이 끊기지 않게)
 setInterval(()=>{const s=T();if(s.k==="call"&&s.st==="on"){const e=$("#lcd .ctime");if(e)e.textContent=mmss(callSec(s))}},250);

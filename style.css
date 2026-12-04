@@ -202,3 +202,6 @@ html.zm .tg{background:#fff;color:#444;border-color:#ccc}
 .fdt{font-family:var(--f7);font-size:6cqw;opacity:.85}
 .fbody{font-size:7cqw;line-height:1.55;padding:2.5cqw 4cqw 3cqw;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .perr{text-align:center;line-height:1.35}
+
+/* 닫힌 폰: 화면 세로 가운데 (열린 폰은 그대로) */
+body.cl{min-height:100vh;min-height:100dvh;box-sizing:border-box;justify-content:center}
